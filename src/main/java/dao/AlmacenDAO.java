@@ -106,7 +106,7 @@ public class AlmacenDAO {
                 Almacen a = new Almacen();
 
                 // Asignar valores desde la base de datos al objeto
-                a.setId(rs.getInt("id_almacen"));
+                a.setIdAlmacen(rs.getInt("id_almacen"));
                 a.setNombre(rs.getString("nombre"));
                 a.setDescripcion(rs.getString("descripcion"));
 
@@ -132,7 +132,7 @@ public class AlmacenDAO {
      */
     public boolean actualizar(Almacen almacen) {
 
-        String sql = "UPDATE almacen SET nombre = ?, descripcion = ? WHERE id = ?";
+        String sql = "UPDATE almacen SET nombre = ?, descripcion = ? WHERE id_almacen = ?";
 
         try {
 
@@ -140,7 +140,7 @@ public class AlmacenDAO {
 
             ps.setString(1, almacen.getNombre());
             ps.setString(2, almacen.getDescripcion());
-            ps.setInt(3, almacen.getId());
+            ps.setInt(3, almacen.getIdAlmacen());
 
             ps.executeUpdate();
 
@@ -159,15 +159,15 @@ public class AlmacenDAO {
      *
      * Elimina un registro de la tabla almacen según el id recibido.
      */
-    public boolean eliminar(int id) {
+    public boolean eliminar(int id_Almacen) {
 
-        String sql = "DELETE FROM almacen WHERE id = ?";
+        String sql = "DELETE FROM almacen WHERE id_almacen = ?";
 
         try {
 
             PreparedStatement ps = conn.prepareStatement(sql);
 
-            ps.setInt(1, id);
+            ps.setInt(1, id_Almacen);
 
             ps.executeUpdate();
 
@@ -179,5 +179,39 @@ public class AlmacenDAO {
 
             return false;
         }
+    }
+
+     // =========================
+     // BUSCAR POR ID
+     // =========================
+    public Almacen buscarPorId(int id) {
+
+        Almacen a = new Almacen();
+
+        String sql = "SELECT * FROM almacen WHERE id_almacen = ?";
+
+        try {
+
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setInt(1, id);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+
+                a.setIdAlmacen(rs.getInt("id_almacen"));
+                a.setNombre(rs.getString("nombre"));
+                a.setDescripcion(rs.getString("descripcion"));
+
+            }
+
+        } catch (SQLException e) {
+
+            System.out.println("Error al buscar almacen: " + e);
+
+        }
+
+        return a;
     }
 }
