@@ -8,7 +8,7 @@ package model;
  *
  * @author BRAND
  */
-public class Almacen {
+public class Almacen {                  // use private para protejer los datos
      private int idAlmacen;
     private String nombre;
     private String descripcion;
